@@ -282,20 +282,6 @@ a {
   line-height: 1.65;
 }
 
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.skills span {
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  padding: 11px 15px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
 .work {
   display: block;
 }
@@ -304,154 +290,44 @@ a {
   margin-bottom: 55px;
 }
 
-.projects {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 42px 24px;
-}
-
-.project-large {
-  grid-column: 1 / -1;
-}
-
-.project-image {
-  height: 420px;
+.github-card {
+  min-height: 170px;
+  padding: 32px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  transition: filter 200ms ease;
-}
-
-.project-large .project-image {
-  height: 570px;
-}
-
-.project a:hover .project-image {
-  filter: brightness(0.94);
-}
-
-.project-image-one {
-  background: #d8c6ae;
-}
-
-.mock-browser {
-  width: 72%;
-  height: 68%;
-  background: #f7f5ec;
-  border: 2px solid var(--ink);
-  box-shadow: 18px 18px 0 rgba(24, 32, 25, 0.16);
-  border-radius: 8px;
-  overflow: hidden;
-  transform: rotate(-3deg);
-}
-
-.mock-bar {
-  height: 32px;
-  border-bottom: 2px solid var(--ink);
-  background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 24px);
-  background-size: 100% 100%;
-  opacity: 0.12;
-}
-
-.mock-content {
-  padding: 78px 48px;
-}
-
-.mock-title {
-  width: 55%;
-  height: 48px;
-  margin-bottom: 22px;
-  background: var(--orange);
-  border: 2px solid var(--ink);
-}
-
-.mock-line {
-  width: 72%;
-  height: 12px;
-  margin: 10px 0;
-  background: var(--ink);
-  opacity: 0.8;
-}
-
-.mock-line.short {
-  width: 48%;
-}
-
-.project-image-two {
-  background: #b9c99d;
-}
-
-.phone-mock {
-  position: relative;
-  width: 230px;
-  height: 330px;
-  background: #eef0df;
-  border: 2px solid var(--ink);
-  border-radius: 34px;
-  box-shadow: 12px 12px 0 var(--ink);
-  padding: 28px;
-  transform: rotate(5deg);
-}
-
-.phone-mock > span {
-  font-family: Georgia, serif;
-  font-size: 38px;
-  font-weight: 700;
-}
-
-.phone-card {
-  position: absolute;
-  width: 150px;
-  height: 190px;
-  right: -28px;
-  bottom: 32px;
-  background: var(--orange);
-  border: 2px solid var(--ink);
-  border-radius: 60px 60px 8px 8px;
-}
-
-.project-image-three {
-  background: #dfb9a7;
-}
-
-.poster {
-  width: 230px;
-  height: 330px;
-  background: #f5efdf;
-  border: 2px solid var(--ink);
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  box-shadow: -12px 12px 0 #829b9e;
-  transform: rotate(-4deg);
+  gap: 24px;
+  background: var(--lime);
+  border: 1px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.poster strong {
+.github-card:hover,
+.github-card:focus-visible {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.github-card-copy {
+  display: grid;
+  gap: 12px;
+}
+
+.github-card-copy strong {
   font-family: Georgia, serif;
-  font-size: 130px;
-  line-height: 0.7;
-  letter-spacing: -12px;
+  font-size: clamp(26px, 3.5vw, 42px);
+  letter-spacing: -0.04em;
 }
 
-.project-meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-top: 16px;
+.github-card-copy > span {
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.project-meta h3 {
-  margin: 0;
-  font-family: Georgia, serif;
-  font-size: 28px;
-}
-
-.project-meta p {
-  margin: 0;
-  font-size: 13px;
-  color: rgba(24, 32, 25, 0.68);
+.github-card-arrow {
+  flex: 0 0 auto;
+  font-size: 36px;
 }
 
 .contact {
@@ -510,18 +386,6 @@ footer div {
 
   .section-label {
     margin-bottom: 38px;
-  }
-
-  .projects {
-    grid-template-columns: 1fr;
-  }
-
-  .project-large {
-    grid-column: auto;
-  }
-
-  .project-large .project-image {
-    height: 420px;
   }
 }
 
@@ -612,21 +476,9 @@ footer div {
     font-size: 44px;
   }
 
-  .project-image,
-  .project-large .project-image {
-    height: 340px;
-  }
-
-  .mock-browser {
-    width: 82%;
-  }
-
-  .project-meta {
-    align-items: flex-start;
-  }
-
-  .project-meta p {
-    margin-top: 8px;
+  .github-card {
+    min-height: 150px;
+    padding: 24px;
   }
 
   .email-link {
