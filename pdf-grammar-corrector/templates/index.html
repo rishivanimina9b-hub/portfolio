@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Correct grammar in selectable-text PDFs locally and download a clean, simple-layout copy."
+    />
+    <title>PDF Grammar Corrector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="PDF Grammar Corrector home">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>PDF Grammar Corrector</span>
+        </a>
+        <span class="local-badge"><span aria-hidden="true"></span> Runs locally</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">WRITE WITH CONFIDENCE</p>
+        <h1 id="page-title">A clearer document,<br />one correction at a time.</h1>
+        <p class="hero-copy">
+          Upload a PDF to check its English grammar and spelling. Download a corrected
+          copy with a clean, simple layout.
+        </p>
+      </section>
+
+      <section class="tool-card" aria-labelledby="upload-title">
+        <div class="card-heading">
+          <div class="step-number" aria-hidden="true">01</div>
+          <div>
+            <h2 id="upload-title">Choose your PDF</h2>
+            <p>Selectable text only · Up to 12 MB · English (US)</p>
+          </div>
+        </div>
+
+        <form id="upload-form">
+          <label class="drop-area" for="pdf-file">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <path d="M16 21V5m0 0-6 6m6-6 6 6M6 19v7h20v-7" />
+              </svg>
+            </span>
+            <span class="drop-title" id="file-name">Choose a PDF to get started</span>
+            <span class="drop-hint">Browse files on your device</span>
+            <input id="pdf-file" name="pdf" type="file" accept="application/pdf,.pdf" required />
+          </label>
+
+          <button class="submit-button" id="submit-button" type="submit">
+            <span>Correct my PDF</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+        <div id="error" class="error" role="alert" hidden></div>
+      </section>
+
+      <section class="how-it-works" aria-label="How it works">
+        <p><span>01</span> Text is extracted on your computer</p>
+        <p><span>02</span> Grammar and spelling are checked locally</p>
+        <p><span>03</span> Download a newly formatted PDF</p>
+      </section>
+
+      <footer>
+        <p>Your PDF is processed locally and is not uploaded to a third-party service.</p>
+        <span>PDF Grammar Corrector</span>
+      </footer>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
